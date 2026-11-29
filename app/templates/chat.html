@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}AI Assistant — Z AI{% endblock %}{% block breadcrumb %}AI Assistant{% endblock %}
+{% block content %}
+<div class="chat-page">
+  <div class="chat-heading"><div><div class="eyebrow">YOUR PRIVATE AI SPACE</div><h1>AI Assistant <span class="red">✦</span></h1><p>Ask anything. Explore ideas. Make progress.</p></div><button class="btn btn-primary" id="new-chat">＋ New chat</button></div>
+  <div class="chat-layout">
+    <aside class="chat-history"><div class="history-head">RECENT CHATS</div><div id="chat-list"><div class="history-empty">Loading conversations…</div></div></aside>
+    <section class="chat-main">
+      <div class="chat-toolbar"><label for="chat-mode">AI MODE</label><select id="chat-mode"><option value="assistant">Z AI Assistant</option><option value="tutor">AI Tutor</option><option value="writer">AI Writer</option><option value="summarizer">AI Summarizer</option><option value="translator">AI Translator</option><option value="coder">AI Coding</option><option value="planner">AI Planner</option><option value="email">AI Email</option><option value="ideas">AI Brainstorm</option><option value="explain">AI Explainer</option><option value="career">AI Career Coach</option><option value="social">AI Social Media</option></select></div>
+      <div class="chat-messages" id="chat-messages"><div class="chat-welcome"><div class="welcome-mark">Z</div><h2>What can I help you with?</h2><p>Mulai dengan pertanyaan, ide, atau tugas yang ingin kamu selesaikan.</p><div class="suggestions"><button data-prompt="Bantu saya membuat rencana belajar selama satu minggu.">✦ Buat rencana belajar</button><button data-prompt="Jelaskan konsep kecerdasan buatan dengan bahasa sederhana.">◈ Pelajari topik baru</button><button data-prompt="Bantu saya membuat program Python sederhana.">⌘ Mulai coding</button></div></div></div>
+      <form id="chat-form" class="chat-composer"><textarea id="chat-input" rows="1" maxlength="10000" placeholder="Message Z AI..." required></textarea><button type="submit" aria-label="Send message">↑</button><div class="composer-note">Z AI can make mistakes. Check important information.</div></form>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/chat.js', v='20261129-2') }}"></script>{% endblock %}

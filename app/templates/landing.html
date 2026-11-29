@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Z AI — Think Beyond{% endblock %}
+{% block public_content %}
+<div class="landing">
+<nav class="landing-nav"><a class="brand" href="/"><span class="brand-icon">Z</span><span><b>Z AI</b><small>INTELLIGENT WORKSPACE</small></span></a><div><a class="btn btn-ghost" href="{{ url_for('auth.login') }}">Sign in</a><a class="btn btn-primary" href="{{ url_for('auth.register') }}">Get started ↗</a></div></nav>
+<section class="landing-hero"><div class="eyebrow">✦ YOUR NEXT-GEN AI WORKSPACE</div><h1>Think bigger.<br><span>Create smarter.</span></h1><p>Satu ruang kerja cerdas untuk belajar, berkarya, membangun ide, dan menyelesaikan pekerjaan dengan lebih percaya diri.</p><div class="hero-actions"><a class="btn btn-primary btn-large" href="{{ url_for('auth.register') }}">Mulai gratis <span>→</span></a><a class="btn btn-ghost btn-large" href="{{ url_for('auth.login') }}">Saya sudah punya akun</a></div><div class="hero-proof"><span>✦ AI-powered workspace</span><span>✦ 11 specialized tools</span><span>✦ Personal chat history</span></div></section>
+<section class="landing-grid"><div><span class="big-icon">✧</span><h3>One intelligent space</h3><p>Chat, belajar, menulis, coding, dan merencanakan pekerjaan dari satu dashboard.</p></div><div><span class="big-icon">◈</span><h3>Built around you</h3><p>Akun pribadi dan riwayat percakapan tersimpan agar alur kerja lebih teratur.</p></div><div><span class="big-icon">⌘</span><h3>Made to move faster</h3><p>Tools khusus membantu mengubah ide menjadi hasil yang lebih terstruktur.</p></div></section>
+<div class="landing-foot">Z AI · SMARTER WORK STARTS HERE</div></div>
+{% endblock %}

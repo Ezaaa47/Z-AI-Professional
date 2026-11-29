@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}My Profile — Z AI{% endblock %}{% block breadcrumb %}My Profile{% endblock %}
+{% block content %}<div class="page-heading"><div><div class="eyebrow">PERSONAL SPACE</div><h1>My profile.</h1><p>Informasi akun Z AI kamu.</p></div></div><div class="profile-card"><div class="profile-avatar">{{ user.username[0]|upper }}</div><div><h2>{{ user.username }}</h2><p>{{ user.email }}</p><span class="pill">Z AI MEMBER</span></div></div>{% endblock %}
