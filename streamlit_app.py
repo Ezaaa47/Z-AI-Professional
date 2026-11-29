@@ -209,7 +209,7 @@ else:
     st.caption("Z AI siap melanjutkan obrolanmu.")
 
 for message in st.session_state.messages:
-    with st.chat_message(message["role"], avatar="assistant" if message["role"] == "user" else "âœ¦"):
+    with st.chat_message(message["role"], avatar="assistant" if message["role"] == "user" else "assistant"):
         st.markdown(message["content"])
 
 prompt = st.chat_input("Ketik pesan untuk Z AI...")
@@ -230,6 +230,7 @@ if prompt:
             st.info("Periksa API key, nama model, dan kuota Gemini. Jangan tempel API key di chat atau GitHub.")
 
 st.markdown('<div class="footer-note">Z AI Â· Ruang kerja cerdas untuk ide, belajar, dan berkarya</div>', unsafe_allow_html=True)
+
 
 
 
