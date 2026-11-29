@@ -1,11 +1,11 @@
-﻿import os
+import os
 import streamlit as st
 from google import genai
 from google.genai import types
 
 st.set_page_config(
     page_title="Z AI - Asisten AI Pribadi",
-    page_icon="ðŸ¤–",
+    page_icon="🤖",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -169,7 +169,7 @@ with st.sidebar:
         value=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         help="Gunakan model yang tersedia untuk API key Gemini kamu.",
     )
-    if st.button("ï¼‹  Percakapan baru", use_container_width=True):
+    if st.button("+  Percakapan baru", use_container_width=True):
         st.session_state.messages = []
         st.rerun()
     st.markdown(
@@ -194,9 +194,9 @@ if not st.session_state.messages:
     )
     st.markdown('<div class="section-label">Mulai dari sini</div>', unsafe_allow_html=True)
     suggestions = [
-        ("âœï¸  Bantu menulis", "Bantu saya menulis sesuatu dengan rapi dan menarik."),
-        ("ðŸ’¡  Cari ide kreatif", "Berikan saya ide kreatif untuk proyek baru."),
-        ("ðŸ’»  Bantu coding", "Bantu saya memahami dan memperbaiki kode program."),
+        ("✍️  Bantu menulis", "Bantu saya menulis sesuatu dengan rapi dan menarik."),
+        ("💡  Cari ide kreatif", "Berikan saya ide kreatif untuk proyek baru."),
+        ("💻  Bantu coding", "Bantu saya memahami dan memperbaiki kode program."),
     ]
     cols = st.columns(3)
     for col, (label, value) in zip(cols, suggestions):
