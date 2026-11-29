@@ -4,7 +4,7 @@ from google import genai
 from google.genai import types
 
 st.set_page_config(
-    page_title="Z AI â€” Asisten AI Pribadi",
+    page_title="Z AI - Asisten AI Pribadi",
     page_icon="ðŸ¤–",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -156,13 +156,13 @@ with st.sidebar:
     st.markdown(
         """
         <div class="brand-card">
-          <div><span class="brand-mark">âœ¦</span><span class="brand-name">Z AI</span></div>
+          <div><span class="brand-mark">✨</span><span class="brand-name">Z AI</span></div>
           <div class="brand-sub">YOUR PERSONAL AI COMPANION</div>
         </div>
         """,
         unsafe_allow_html=True,
     )
-    st.markdown("### âš™ï¸ Pengaturan")
+    st.markdown("### PENGATURAN Pengaturan")
     mode = st.selectbox("Mode AI", list(MODES.keys()))
     model = st.text_input(
         "Model Gemini",
@@ -173,19 +173,19 @@ with st.sidebar:
         st.session_state.messages = []
         st.rerun()
     st.markdown(
-        '<div class="sidebar-note">âœ§ Riwayat percakapan tersimpan sementara selama sesi aplikasi ini.</div>',
+        '<div class="sidebar-note">✨ Riwayat percakapan tersimpan sementara selama sesi aplikasi ini.</div>',
         unsafe_allow_html=True,
     )
     st.markdown("---")
     st.caption("Ditenagai oleh Gemini")
-    st.caption("Z AI Â· Dibuat untuk membantu ide dan pekerjaanmu")
+    st.caption("Z AI - Dibuat untuk membantu ide dan pekerjaanmu")
 
 
 if not st.session_state.messages:
     st.markdown(
         """
         <div class="hero">
-          <div class="hero-badge">âœ¦ AI ASSISTANT Â· READY TO HELP</div>
+          <div class="hero-badge">✨ AI ASSISTANT - READY TO HELP</div>
           <h1>Halo, ada yang bisa<br> Z AI bantu?</h1>
           <p>Tempat ide berkembang, pekerjaan terasa lebih mudah,<br>dan pertanyaan menemukan jawabannya.</p>
         </div>
@@ -205,7 +205,7 @@ if not st.session_state.messages:
                 st.session_state.pending_prompt = value
                 st.rerun()
 else:
-    st.markdown("### âœ¦ Percakapan")
+    st.markdown("### ✨ Percakapan")
     st.caption("Z AI siap melanjutkan obrolanmu.")
 
 for message in st.session_state.messages:
@@ -229,7 +229,7 @@ if prompt:
             st.error(str(exc))
             st.info("Periksa API key, nama model, dan kuota Gemini. Jangan tempel API key di chat atau GitHub.")
 
-st.markdown('<div class="footer-note">Z AI Â· Ruang kerja cerdas untuk ide, belajar, dan berkarya</div>', unsafe_allow_html=True)
+st.markdown('<div class="footer-note">Z AI - Ruang kerja cerdas untuk ide, belajar, dan berkarya</div>', unsafe_allow_html=True)
 
 
 
