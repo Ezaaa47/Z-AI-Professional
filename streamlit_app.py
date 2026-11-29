@@ -1,11 +1,11 @@
-import os
+﻿import os
 import streamlit as st
 from google import genai
 from google.genai import types
 
 st.set_page_config(
-    page_title="Z AI — Asisten AI Pribadi",
-    page_icon="🤖",
+    page_title="Z AI â€” Asisten AI Pribadi",
+    page_icon="ðŸ¤–",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -156,36 +156,36 @@ with st.sidebar:
     st.markdown(
         """
         <div class="brand-card">
-          <div><span class="brand-mark">✦</span><span class="brand-name">Z AI</span></div>
+          <div><span class="brand-mark">âœ¦</span><span class="brand-name">Z AI</span></div>
           <div class="brand-sub">YOUR PERSONAL AI COMPANION</div>
         </div>
         """,
         unsafe_allow_html=True,
     )
-    st.markdown("### ⚙️ Pengaturan")
+    st.markdown("### âš™ï¸ Pengaturan")
     mode = st.selectbox("Mode AI", list(MODES.keys()))
     model = st.text_input(
         "Model Gemini",
         value=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         help="Gunakan model yang tersedia untuk API key Gemini kamu.",
     )
-    if st.button("＋  Percakapan baru", use_container_width=True):
+    if st.button("ï¼‹  Percakapan baru", use_container_width=True):
         st.session_state.messages = []
         st.rerun()
     st.markdown(
-        '<div class="sidebar-note">✧ Riwayat percakapan tersimpan sementara selama sesi aplikasi ini.</div>',
+        '<div class="sidebar-note">âœ§ Riwayat percakapan tersimpan sementara selama sesi aplikasi ini.</div>',
         unsafe_allow_html=True,
     )
     st.markdown("---")
     st.caption("Ditenagai oleh Gemini")
-    st.caption("Z AI · Dibuat untuk membantu ide dan pekerjaanmu")
+    st.caption("Z AI Â· Dibuat untuk membantu ide dan pekerjaanmu")
 
 
 if not st.session_state.messages:
     st.markdown(
         """
         <div class="hero">
-          <div class="hero-badge">✦ AI ASSISTANT · READY TO HELP</div>
+          <div class="hero-badge">âœ¦ AI ASSISTANT Â· READY TO HELP</div>
           <h1>Halo, ada yang bisa<br> Z AI bantu?</h1>
           <p>Tempat ide berkembang, pekerjaan terasa lebih mudah,<br>dan pertanyaan menemukan jawabannya.</p>
         </div>
@@ -194,9 +194,9 @@ if not st.session_state.messages:
     )
     st.markdown('<div class="section-label">Mulai dari sini</div>', unsafe_allow_html=True)
     suggestions = [
-        ("✍️  Bantu menulis", "Bantu saya menulis sesuatu dengan rapi dan menarik."),
-        ("💡  Cari ide kreatif", "Berikan saya ide kreatif untuk proyek baru."),
-        ("💻  Bantu coding", "Bantu saya memahami dan memperbaiki kode program."),
+        ("âœï¸  Bantu menulis", "Bantu saya menulis sesuatu dengan rapi dan menarik."),
+        ("ðŸ’¡  Cari ide kreatif", "Berikan saya ide kreatif untuk proyek baru."),
+        ("ðŸ’»  Bantu coding", "Bantu saya memahami dan memperbaiki kode program."),
     ]
     cols = st.columns(3)
     for col, (label, value) in zip(cols, suggestions):
@@ -205,11 +205,11 @@ if not st.session_state.messages:
                 st.session_state.pending_prompt = value
                 st.rerun()
 else:
-    st.markdown("### ✦ Percakapan")
+    st.markdown("### âœ¦ Percakapan")
     st.caption("Z AI siap melanjutkan obrolanmu.")
 
 for message in st.session_state.messages:
-    with st.chat_message(message["role"], avatar="🧑" if message["role"] == "user" else "✦"):
+    with st.chat_message(message["role"], avatar="assistant" if message["role"] == "user" else "âœ¦"):
         st.markdown(message["content"])
 
 prompt = st.chat_input("Ketik pesan untuk Z AI...")
@@ -217,9 +217,9 @@ prompt = prompt or st.session_state.pop("pending_prompt", None)
 
 if prompt:
     st.session_state.messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user", avatar="🧑"):
+    with st.chat_message("user", avatar="assistant"):
         st.markdown(prompt)
-    with st.chat_message("assistant", avatar="✦"):
+    with st.chat_message("assistant", avatar="assistant"):
         try:
             answer = st.write_stream(
                 gemini_stream(st.session_state.messages, mode, model.strip())
@@ -229,4 +229,7 @@ if prompt:
             st.error(str(exc))
             st.info("Periksa API key, nama model, dan kuota Gemini. Jangan tempel API key di chat atau GitHub.")
 
-st.markdown('<div class="footer-note">Z AI · Ruang kerja cerdas untuk ide, belajar, dan berkarya</div>', unsafe_allow_html=True)
+st.markdown('<div class="footer-note">Z AI Â· Ruang kerja cerdas untuk ide, belajar, dan berkarya</div>', unsafe_allow_html=True)
+
+
+
