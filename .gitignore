@@ -9,3 +9,5 @@ instance/*.db
 *.log
 .DS_Store
 .vscode/
+
+.streamlit/secrets.toml

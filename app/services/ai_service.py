@@ -45,7 +45,7 @@ def generate_ai_reply(messages, mode="assistant"):
             config=types.GenerateContentConfig(
                 system_instruction=MODES[mode],
                 temperature=0.7,
-                max_output_tokens=2500,
+                max_output_tokens=1200,
             ),
         )
         if not response.text:
@@ -59,4 +59,41 @@ def generate_ai_reply(messages, mode="assistant"):
             raise RuntimeError("API Key Gemini tidak valid. Periksa konfigurasi GEMINI_API_KEY.") from exc
         if "404" in message or "NOT_FOUND" in message:
             raise RuntimeError("Model Gemini tidak tersedia untuk API Key ini. Periksa GEMINI_MODEL.") from exc
+        raise RuntimeError(f"Layanan AI gagal merespons: {message}") from exc
+
+
+def generate_ai_reply_stream(messages, mode="assistant"):
+    """Yield Gemini response text chunks as soon as they arrive."""
+    key = _api_key()
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY belum diatur. Isi file .env saat lokal atau Secrets saat hosting.")
+    if mode not in MODES:
+        mode = "assistant"
+
+    contents = []
+    for item in messages[-8:]:
+        role = "model" if item["role"] == "assistant" else "user"
+        contents.append(types.Content(role=role, parts=[types.Part.from_text(text=item["content"])]))
+
+    try:
+        stream = _client(key).models.generate_content_stream(
+            model=current_app.config["GEMINI_MODEL"],
+            contents=contents,
+            config=types.GenerateContentConfig(
+                system_instruction=MODES[mode],
+                temperature=0.7,
+                max_output_tokens=1200,
+            ),
+        )
+        for chunk in stream:
+            if chunk.text:
+                yield chunk.text
+    except Exception as exc:
+        message = str(exc)
+        if "429" in message or "RESOURCE_EXHAUSTED" in message:
+            message = "Kuota Gemini sedang mencapai batas. Coba lagi nanti atau periksa kuota API."
+        elif "401" in message or "API_KEY_INVALID" in message:
+            message = "API Key Gemini tidak valid. Periksa konfigurasi GEMINI_API_KEY."
+        elif "404" in message or "NOT_FOUND" in message:
+            message = "Model Gemini tidak tersedia untuk API Key ini. Periksa GEMINI_MODEL."
         raise RuntimeError(f"Layanan AI gagal merespons: {message}") from exc

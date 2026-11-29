@@ -1,7 +1,7 @@
-from flask import Blueprint, request, jsonify, session
+from flask import Blueprint, request, jsonify, session, Response, stream_with_context
 from app.auth_utils import login_required
 from app.database import fetch_all, fetch_one, execute
-from app.services.ai_service import generate_ai_reply, MODES
+from app.services.ai_service import generate_ai_reply_stream, MODES
 from app.extensions import limiter
 
 chat_bp = Blueprint("chat_api", __name__)
@@ -51,16 +51,30 @@ def send_chat():
         chat_id = execute("INSERT INTO chats(user_id,title,mode) VALUES(?,?,?)", (uid, title, mode))
 
     execute("INSERT INTO messages(chat_id,role,content) VALUES(?,?,?)", (chat_id, "user", prompt))
-    history = fetch_all("SELECT role,content FROM messages WHERE chat_id=? ORDER BY id DESC LIMIT 16", (chat_id,))
+    history = fetch_all("SELECT role,content FROM messages WHERE chat_id=? ORDER BY id DESC LIMIT 8", (chat_id,))
     history.reverse()
-    try:
-        answer = generate_ai_reply(history, mode)
-    except Exception as exc:
-        return jsonify({"error": str(exc)}), 502
+    @stream_with_context
+    def response_stream():
+        answer_parts = []
+        try:
+            for chunk in generate_ai_reply_stream(history, mode):
+                answer_parts.append(chunk)
+                yield chunk
+            answer = "".join(answer_parts).strip()
+            if answer:
+                execute("INSERT INTO messages(chat_id,role,content) VALUES(?,?,?)", (chat_id, "assistant", answer))
+                execute("UPDATE chats SET updated_at=CURRENT_TIMESTAMP, mode=? WHERE id=?", (mode, chat_id))
+            else:
+                yield "\\n[ZAI_ERROR]AI tidak mengembalikan jawaban. Coba tulis ulang pertanyaan."
+        except Exception as exc:
+            # Stream is already open; send a recognizable in-band error for the browser.
+            yield f"\\n[ZAI_ERROR]{str(exc)}"
 
-    execute("INSERT INTO messages(chat_id,role,content) VALUES(?,?,?)", (chat_id, "assistant", answer))
-    execute("UPDATE chats SET updated_at=CURRENT_TIMESTAMP, mode=? WHERE id=?", (mode, chat_id))
-    return jsonify({"answer": answer, "chat_id": chat_id})
+    response = Response(response_stream(), mimetype="text/plain; charset=utf-8")
+    response.headers["X-Chat-Id"] = str(chat_id)
+    response.headers["Cache-Control"] = "no-cache"
+    response.headers["X-Accel-Buffering"] = "no"
+    return response
 
 @chat_bp.get("/modes")
 def modes():

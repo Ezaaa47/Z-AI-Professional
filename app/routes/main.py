@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, session, redirect, url_for
+from flask import Blueprint, render_template, session
 from app.auth_utils import login_required
 from app.database import fetch_all, fetch_one
 
@@ -7,7 +7,7 @@ main_bp = Blueprint("main", __name__)
 @main_bp.get("/")
 def landing():
     if session.get("user_id"):
-        return redirect(url_for("main.dashboard"))
+        return render_template("dashboard.html", active="dashboard")
     return render_template("landing.html")
 
 @main_bp.get("/dashboard")

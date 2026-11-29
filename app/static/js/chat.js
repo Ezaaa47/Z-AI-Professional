@@ -89,10 +89,37 @@
     const sendButton = form.querySelector("button");
     sendButton.disabled = true;
     try {
-      const result = await api("/api/chat",{method:"POST",body:JSON.stringify({message,chat_id:activeChatId,mode:modeSelect.value})});
-      activeChatId = result.chat_id;
-      pending.remove();
-      addMessage("assistant", result.answer);
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {"Content-Type":"application/json","X-CSRFToken":csrf},
+        body: JSON.stringify({message,chat_id:activeChatId,mode:modeSelect.value})
+      });
+      if (!response.ok) {
+        const data = await response.json().catch(()=>({error:"Permintaan gagal."}));
+        throw new Error(data.error || "Permintaan gagal.");
+      }
+      activeChatId = Number(response.headers.get("X-Chat-Id")) || activeChatId;
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let answer = "";
+      const contentEl = pending.querySelector(".message-content");
+      while (true) {
+        const {value, done} = await reader.read();
+        if (done) break;
+        answer += decoder.decode(value, {stream:true});
+        contentEl.innerHTML = renderText(answer);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+      answer += decoder.decode();
+      const errorMarker = "\\n[ZAI_ERROR]";
+      const errorAt = answer.indexOf(errorMarker);
+      if (errorAt >= 0) {
+        const errorText = answer.slice(errorAt + errorMarker.length).trim();
+        answer = answer.slice(0, errorAt).trim();
+        if (answer) contentEl.innerHTML = renderText(answer);
+        else contentEl.textContent = "Maaf, " + errorText;
+      }
+      pending.classList.remove("pending");
       await loadChats();
     } catch (error) {
       pending.remove();
@@ -109,10 +136,5 @@
       form.requestSubmit();
     }
   });
-  loadChats().then(() => {
-    const requestedChatId = Number(new URLSearchParams(window.location.search).get("chat_id"));
-    if (Number.isSafeInteger(requestedChatId) && requestedChatId > 0) {
-      openChat(requestedChatId);
-    }
-  });
+  loadChats();
 })();
